@@ -1,0 +1,45 @@
+#pragma once
+
+#include <string>
+#include <span>
+#include <vector>
+
+namespace graphics
+{
+    enum class ShaderStage
+    {
+        Vertex,
+        Fragment,
+        Compute
+    };
+
+    struct ShaderModuleDesc
+    {
+        ShaderStage stage;
+        std::span<const std::byte> bytecode;
+    };
+
+    class IShaderModule
+    {
+    public:
+		virtual ~IShaderModule() = default;
+		virtual ShaderStage GetStage() const = 0;
+    };
+
+    struct ShaderPipelineDescription
+    {
+        std::vector<ShaderModuleDesc> shaderModules;
+		// Blend-/depth states, vertex input layout, etc. can be added here as needed
+	};
+
+    class IShader
+    {
+    public:
+		virtual ~IShader() = default;
+
+		virtual bool Initialize(const ShaderPipelineDescription& desc) = 0;
+
+		virtual void Bind() const = 0;
+		virtual void Unbind() const = 0;
+    };
+}

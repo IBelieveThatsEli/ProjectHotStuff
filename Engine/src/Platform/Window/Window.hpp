@@ -1,0 +1,33 @@
+#pragma once
+
+#include <string>
+
+struct GLFWwindow;
+
+namespace platform
+{
+	class Window final
+	{
+	public:
+		struct Description
+		{
+			int32_t width{ 1280 };
+			int32_t height{ 720 };
+			std::string title{ "HotStuff Engine" };
+		};
+	public:
+		Window(Description& description);
+		Window(Description&& description);
+		~Window();
+
+		[[nodiscard]] bool Initialize();
+		
+		void PollEvents() const;
+		void SwapBuffers() const;
+		
+		[[nodiscard]] bool ShouldClose() const;
+	private:
+		GLFWwindow* m_handle{ nullptr };
+		Description m_description;
+	};
+}
