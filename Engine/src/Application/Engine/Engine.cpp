@@ -33,13 +33,18 @@ namespace application
 		if (!m_renderer->Initialize())
 			return false;
 
+		m_time.Initialize();
+
 		return true;
 	}
 	void Engine::Run()
 	{
 		m_window->PollEvents();
 
-		m_renderer->BeginFrame();
+		m_time.Update();
+		
+		dynamic_cast<graphics::opengl::Renderer*>(m_renderer.get())->BeginFrame(m_time.GetFPS());
+		/*m_renderer->BeginFrame(m_time.GetFPS());*/
 		m_renderer->EndFrame();
 	}
 	bool Engine::RequestClose() const noexcept

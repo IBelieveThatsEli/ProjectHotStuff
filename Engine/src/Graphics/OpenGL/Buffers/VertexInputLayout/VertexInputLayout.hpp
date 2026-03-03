@@ -12,7 +12,7 @@ namespace graphics::opengl
 		~VertexInputLayout() override;
 
 		bool Initialize(const VertexInputLayoutDescription& desc) override;
-		bool LoadBuffers(const const VertexInputLayoutDescription& desc);
+		bool LoadBuffers(const VertexInputLayoutDescription& desc);
 
 		void Bind() const override;
 		void Unbind() const override;

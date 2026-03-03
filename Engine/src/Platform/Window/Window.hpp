@@ -26,6 +26,8 @@ namespace platform
 		void SwapBuffers() const;
 		
 		[[nodiscard]] bool ShouldClose() const;
+
+		[[nodiscard]] GLFWwindow* GetHandle() noexcept;
 	private:
 		GLFWwindow* m_handle{ nullptr };
 		Description m_description;

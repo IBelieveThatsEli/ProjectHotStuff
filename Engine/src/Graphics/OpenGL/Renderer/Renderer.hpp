@@ -17,7 +17,8 @@ namespace graphics::opengl
 
 		[[nodiscard]] bool Initialize() override;
 
-		void BeginFrame() override;
+		void BeginFrame() override {};
+		void BeginFrame(float dt);
 		void EndFrame() override;
 
 	private:

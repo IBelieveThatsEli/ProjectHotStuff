@@ -1,6 +1,6 @@
 #include "VertexInputLayout.hpp"
 
-#include <glad/glad.h>
+#include <glad/gl.h>
 
 namespace graphics::opengl
 {

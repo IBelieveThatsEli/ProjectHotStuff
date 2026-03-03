@@ -15,5 +15,11 @@ file(GLOB GLAD_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/Libs/glad/src/*.c")
 add_library(glad STATIC ${GLAD_SOURCES})
 target_include_directories(glad PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Libs/glad/include")
 
+# Header-only Nuklear
+add_library(nuklear INTERFACE)
+target_include_directories(nuklear INTERFACE
+	"${CMAKE_CURRENT_SOURCE_DIR}/Libs/nuklear"
+)
+
 add_subdirectory ("Engine")
 add_subdirectory ("ProjectHotStuff")

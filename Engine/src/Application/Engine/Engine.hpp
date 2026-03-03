@@ -2,6 +2,8 @@
 
 #include <memory>
 
+#include "Core/Utils/Time/Time.hpp"
+
 namespace platform
 {
 	class Window;
@@ -30,5 +32,6 @@ namespace application
 	private:
 		std::unique_ptr<graphics::IRenderer> m_renderer;
 		std::unique_ptr<platform::Window> m_window;
+		utils::Time m_time;
 	};
 }
