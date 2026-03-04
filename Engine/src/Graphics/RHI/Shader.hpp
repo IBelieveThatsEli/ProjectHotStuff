@@ -3,8 +3,9 @@
 #include <string>
 #include <span>
 #include <vector>
+#include <memory>
 
-namespace graphics
+namespace graphics::rhi
 {
     enum class ShaderStage
     {
@@ -32,10 +33,10 @@ namespace graphics
 		// Blend-/depth states, vertex input layout, etc. can be added here as needed
 	};
 
-    class IShader
+    class Shader
     {
     public:
-		virtual ~IShader() = default;
+		virtual ~Shader() = default;
 
 		virtual bool Initialize(const ShaderPipelineDescription& desc) = 0;
 

@@ -6,7 +6,7 @@
 #include <string>
 #include <cstdio>
 
-namespace graphics::opengl
+namespace graphics::platform::opengl
 {
 	Shader::~Shader()
 	{
@@ -16,7 +16,7 @@ namespace graphics::opengl
 			m_ID = 0;
 		}
 	}
-	bool Shader::Initialize(const ShaderPipelineDescription& desc)
+	bool Shader::Initialize(const rhi::ShaderPipelineDescription& desc)
 	{
 		const GLuint program = glCreateProgram();
 		if (program == 0)
@@ -28,14 +28,14 @@ namespace graphics::opengl
 		std::vector<GLuint> shaders;
 		shaders.reserve(desc.shaderModules.size());
 
-		for (const ShaderModuleDesc& module : desc.shaderModules)
+		for (const rhi::ShaderModuleDesc& module : desc.shaderModules)
 		{
 			GLenum shaderType = 0;
 			switch (module.stage)
 			{
-			case ShaderStage::Vertex:   shaderType = GL_VERTEX_SHADER;   break;
-			case ShaderStage::Fragment: shaderType = GL_FRAGMENT_SHADER; break;
-			//case ShaderStage::Compute:  shaderType = GL_COMPUTE_SHADER;  break;
+			case rhi::ShaderStage::Vertex:   shaderType = GL_VERTEX_SHADER;   break;
+			case rhi::ShaderStage::Fragment: shaderType = GL_FRAGMENT_SHADER; break;
+				//case ShaderStage::Compute:  shaderType = GL_COMPUTE_SHADER;  break;
 			default:
 				std::fprintf(stderr, "Unsupported shader stage.\n");
 				glDeleteProgram(program);

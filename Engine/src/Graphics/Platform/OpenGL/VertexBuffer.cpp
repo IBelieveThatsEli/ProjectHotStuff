@@ -3,7 +3,7 @@
 #include <glad/gl.h>
 #include <print>
 
-namespace graphics::opengl
+namespace graphics::platform::opengl
 {
 	VertexBuffer::~VertexBuffer()
 	{
@@ -12,7 +12,7 @@ namespace graphics::opengl
 			glDeleteBuffers(1, &m_ID);
 		}
 	}
-	bool VertexBuffer::Initialize(const VertexBufferDescription& desc)
+	bool VertexBuffer::Initialize(const VertexBuffer::Description& desc)
 	{
 		if (m_ID != 0)
 		{
@@ -21,7 +21,7 @@ namespace graphics::opengl
 		}
 
 		glGenBuffers(1, &m_ID);
-		
+
 		if (m_ID == 0)
 		{
 			std::fprintf(stderr, "Failed to create OpenGL vertex buffer.\n");

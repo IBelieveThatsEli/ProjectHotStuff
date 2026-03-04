@@ -12,3 +12,19 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(glfw)
+
+FetchContent_Declare(
+	glm
+	GIT_REPOSITORY https://github.com/g-truc/glm.git
+	GIT_TAG 1.0.1
+	GIT_SHALLOW TRUE
+)
+
+FetchContent_GetProperties(glm)
+if(NOT glm_POPULATED)
+	FetchContent_Populate(glm)
+	add_library(glm INTERFACE)
+	target_include_directories(glm INTERFACE "${glm_SOURCE_DIR}")
+endif()
+
+FetchContent_MakeAvailable(glm)

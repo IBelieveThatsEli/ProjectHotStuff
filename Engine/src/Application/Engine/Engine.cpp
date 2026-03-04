@@ -1,7 +1,7 @@
 #include "Engine.hpp"
 
 #include "Platform/Window/Window.hpp"
-#include "Graphics/OpenGL/Renderer/Renderer.hpp"
+#include "Graphics/Platform/OpenGL/Renderer.hpp"
 
 #include <print>
 using namespace std;
@@ -16,7 +16,7 @@ namespace application
 	Engine::Engine()
 	{
 		m_window = std::make_unique<platform::Window>(platform::Window::Description{});
-		m_renderer = std::make_unique<graphics::opengl::Renderer>(*m_window);
+		m_renderer = std::make_unique<graphics::platform::opengl::Renderer>();
 	}
 	Engine::~Engine()
 	{
@@ -30,10 +30,10 @@ namespace application
 		if (!m_window->Initialize())
 			return false;
 
-		if (!m_renderer->Initialize())
+		if (!m_renderer->Initialize(m_window.get()))
 			return false;
 
-		m_time.Initialize();
+		//m_time.Initialize();
 
 		return true;
 	}
@@ -41,10 +41,9 @@ namespace application
 	{
 		m_window->PollEvents();
 
-		m_time.Update();
+		//m_time.Update();
 		
-		dynamic_cast<graphics::opengl::Renderer*>(m_renderer.get())->BeginFrame(m_time.GetFPS());
-		/*m_renderer->BeginFrame(m_time.GetFPS());*/
+		m_renderer->BeginFrame();
 		m_renderer->EndFrame();
 	}
 	bool Engine::RequestClose() const noexcept

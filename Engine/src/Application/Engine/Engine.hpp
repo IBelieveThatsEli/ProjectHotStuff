@@ -9,9 +9,9 @@ namespace platform
 	class Window;
 }
 
-namespace graphics
+namespace graphics::rhi
 {
-	class IRenderer;
+	class Renderer;
 }
 
 namespace application
@@ -30,7 +30,7 @@ namespace application
 
 		[[nodiscard]] bool RequestClose() const noexcept;
 	private:
-		std::unique_ptr<graphics::IRenderer> m_renderer;
+		std::unique_ptr<graphics::rhi::Renderer> m_renderer;
 		std::unique_ptr<platform::Window> m_window;
 		utils::Time m_time;
 	};
