@@ -19,5 +19,7 @@ namespace graphics::platform::opengl
 		std::unique_ptr<rhi::VertexBuffer> CreateVertexBuffer() override;
 		std::unique_ptr<rhi::IndexBuffer> CreateIndexBuffer() override;
 		std::unique_ptr<rhi::VertexLayout> CreateVertexLayout() override;
+		std::unique_ptr<rhi::Material> CreateMaterial() override;
+		std::unique_ptr<rhi::Texture> CreateTexture() override;
 	};
 }

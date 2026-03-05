@@ -6,12 +6,12 @@
 #include <memory>
 
 #include "Renderer.hpp"
+#include "VertexLayout.hpp"
+#include "IndexBuffer.hpp"
 
 namespace graphics::rhi
 {
 	class VertexBuffer;
-	class IndexBuffer;
-	class VertexLayout;
 
 	class Mesh
 	{
@@ -27,7 +27,8 @@ namespace graphics::rhi
 		{
 			std::span<const std::byte> vertexData;
 			std::span<const std::byte> indexData;
-			size_t vertexStride = 0;
+			VertexLayout::Description layout;
+			IndexBuffer::Type indexType = IndexBuffer::Type::UInt16;
 			PrimitiveTopology topology = PrimitiveTopology::Triangles;
 		};
 

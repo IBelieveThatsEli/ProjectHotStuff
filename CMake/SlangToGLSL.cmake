@@ -17,14 +17,14 @@ add_custom_command(
         -entry vertexMain
         -stage vertex
         -target glsl
-        -profile glsl_400
+        -profile glsl_450
         -o "${BASIC_VERT_GLSL}"
     COMMAND ${SLANGC_EXECUTABLE}
         "${SLANG_BASIC}"
         -entry fragmentMain
         -stage fragment
         -target glsl
-        -profile glsl_400
+        -profile glsl_450
         -o "${BASIC_FRAG_GLSL}"
     DEPENDS
         ${SLANG_BASIC}

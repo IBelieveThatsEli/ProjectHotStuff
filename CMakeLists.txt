@@ -21,5 +21,11 @@ target_include_directories(nuklear INTERFACE
 	"${CMAKE_CURRENT_SOURCE_DIR}/Libs/nuklear"
 )
 
+# stb header-only
+add_library(stb INTERFACE)
+target_include_directories(stb INTERFACE
+	"${CMAKE_CURRENT_SOURCE_DIR}/Libs/stb"
+)
+
 add_subdirectory ("Engine")
 add_subdirectory ("ProjectHotStuff")

@@ -22,7 +22,6 @@ namespace graphics::platform::opengl
 			componentCount = 0; type = GL_FLOAT; break;
 		}
 	}
-
 	VertexLayout::~VertexLayout()
 	{
 		if (m_ID != 0)
@@ -31,7 +30,6 @@ namespace graphics::platform::opengl
 			m_ID = 0;
 		}
 	}
-
 	bool VertexLayout::Initialize()
 	{
 		if (m_ID != 0)

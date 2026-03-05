@@ -14,6 +14,8 @@ namespace graphics::rhi
 	class VertexBuffer;
 	class IndexBuffer;
 	class VertexLayout;
+	class Material;
+	class Texture;
 
 	class Renderer
 	{
@@ -28,6 +30,8 @@ namespace graphics::rhi
 		virtual std::unique_ptr<VertexBuffer> CreateVertexBuffer() = 0;
 		virtual std::unique_ptr<IndexBuffer> CreateIndexBuffer() = 0;
 		virtual std::unique_ptr<VertexLayout> CreateVertexLayout() = 0;
+		virtual std::unique_ptr<Material> CreateMaterial() = 0;
+		virtual std::unique_ptr<Texture> CreateTexture() = 0;
 
 		static std::unique_ptr<Renderer> CreateRenderer();
 

@@ -39,7 +39,6 @@ namespace graphics::platform::opengl
 		glBindBuffer(GL_ARRAY_BUFFER, m_ID);
 		glBufferData(GL_ARRAY_BUFFER, desc.sizeInBytes, desc.data, desc.dynamic ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW);
 		glBindBuffer(GL_ARRAY_BUFFER, 0);
-
 		return true;
 	}
 	void VertexBuffer::Bind() const

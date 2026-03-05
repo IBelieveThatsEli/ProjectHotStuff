@@ -136,4 +136,55 @@ namespace graphics::platform::opengl
 	{
 		glUseProgram(0);
 	}
+	void Shader::SetInt(std::string_view path, std::int32_t value) const
+	{
+		glUniform1iv(glGetUniformLocation(m_ID, path.data()), 1, &value);
+	}
+	void Shader::SetFloat(std::string_view path, float value) const
+	{
+		glUniform1fv(glGetUniformLocation(m_ID, path.data()), 1, &value);
+	}
+	void Shader::SetBool(std::string_view path, bool value) const
+	{
+		const std::int32_t intValue = value ? 1 : 0;
+		glUniform1i(glGetUniformLocation(m_ID, path.data()), intValue);
+	}
+	void Shader::SetVec(std::string_view path, std::span<const float> value) const
+	{	
+		switch (value.size())
+		{
+		case 2:
+			glUniform2fv(glGetUniformLocation(m_ID, path.data()), 1, value.data());
+			break;
+		case 3:
+			glUniform3fv(glGetUniformLocation(m_ID, path.data()), 1, value.data());
+			break;
+		case 4:
+			glUniform4fv(glGetUniformLocation(m_ID, path.data()), 1, value.data());
+			break;
+		default:
+			std::fprintf(stderr, "Unsupported vector size for uniform: %zu\n", value.size());
+			break;
+		}
+	}
+	void Shader::SetMat(
+		std::string_view path,
+		std::span<const float> value,
+		std::uint32_t rows,
+		std::uint32_t cols,
+		bool transpose) const
+	{
+		GLint loc = glGetUniformLocation(m_ID, path.data());
+		if (loc == -1) 
+			return;
+
+		if (rows == 4 && cols == 4 && value.size() == 16)
+			glUniformMatrix4fv(loc, 1, transpose ? GL_TRUE : GL_FALSE, value.data());
+		else if (rows == 3 && cols == 3 && value.size() == 9)
+			glUniformMatrix3fv(loc, 1, transpose ? GL_TRUE : GL_FALSE, value.data());
+		else if (rows == 2 && cols == 2 && value.size() == 4)
+			glUniformMatrix2fv(loc, 1, transpose ? GL_TRUE : GL_FALSE, value.data());
+		else 
+			std::fprintf(stderr, "Unsupported matrix size for uniform: %ux%u with %zu elements\n", rows, cols, value.size());
+	}
 }

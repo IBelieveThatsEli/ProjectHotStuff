@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 #include <span>
 #include <vector>
 #include <memory>
@@ -42,5 +43,16 @@ namespace graphics::rhi
 
 		virtual void Bind() const = 0;
 		virtual void Unbind() const = 0;
+
+        virtual void SetInt(std::string_view path, std::int32_t value) const = 0;
+		virtual void SetFloat(std::string_view path, float value) const = 0;
+        virtual void SetBool(std::string_view path, bool value) const = 0;
+        virtual void SetVec(std::string_view path, std::span<const float> value) const = 0;
+        virtual void SetMat(
+            std::string_view path, 
+            std::span<const float> value, 
+            std::uint32_t rows, 
+            std::uint32_t cols, 
+            bool transpose = false) const = 0;
     };
 }

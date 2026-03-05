@@ -20,11 +20,11 @@ namespace graphics::rhi
 			Format format = Format::RGBA8; // Texture format
 		};
 
-		virtual ~ITexture() = default;
+		virtual ~Texture() = default;
 
 		virtual bool Initialize(const Description& desc) = 0;
 
 		virtual void Bind(std::uint32_t slot = 0) const = 0;
-		virtual void Unbind(std:uint32_t slot = 0) const = 0;
+		virtual void Unbind(std::uint32_t slot = 0) const = 0;
 	};
 }
