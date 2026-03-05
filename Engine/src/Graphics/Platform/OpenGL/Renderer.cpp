@@ -10,26 +10,26 @@
 #include "VertexBuffer.hpp"
 #include "VertexLayout.hpp"
 #include "Material.hpp"
+#include "Texture.hpp"
 
 #include "Runtime/EventBus/EventBus.hpp"
 
 #include "Platform/Window/Window.hpp"
 
 //temp
-#include "Mesh.hpp"
-#include "Material.hpp"
-#include "Shader.hpp"
-#include "Texture.hpp"
+#include "Graphics/RHI/Managers/ResourceManager.hpp"
+#include "Graphics/RHI/SceneRenderer.hpp"
+#include "Scene/Scene.hpp"
+#include "Scene/Component/Mesh.hpp"
 #include <array>
 #include "Core/Utils/Loader/FileLoader.hpp"
 #include "Core/Utils/Loader/ImageLoader.hpp"
 
 namespace graphics::platform::opengl
 {
-	static std::unique_ptr<rhi::Shader> s_testShader = nullptr;
-	static std::unique_ptr<rhi::Mesh> s_testMesh = nullptr;
-	static std::unique_ptr<rhi::Material> s_testMaterial = nullptr;
-	static std::unique_ptr<rhi::Texture> s_testTexture = nullptr;
+	static std::unique_ptr<rhi::ResourceManager> s_testResourceManager = nullptr;
+	static std::unique_ptr<rhi::SceneRenderer> s_testSceneRenderer = nullptr;
+	static std::unique_ptr<scene::Scene> s_testScene = nullptr;
 
 	Renderer::~Renderer()
 	{
@@ -66,17 +66,15 @@ namespace graphics::platform::opengl
 		auto vertexShaderSource = utils::loader::LoadFileToByteVector("../../../../Assets/Shaders/basic.vert.glsl");
 		auto fragmentShaderSource = utils::loader::LoadFileToByteVector("../../../../Assets/Shaders/basic.frag.glsl");
 
-		s_testShader = CreateShader();
-
-		s_testShader->Initialize({
+		s_testResourceManager = std::make_unique<rhi::ResourceManager>(this);
+		s_testResourceManager->LoadShader("basic", {
 			{
-				{ rhi::ShaderStage::Vertex, std::vector<std::byte>(std::begin(vertexShaderSource), std::end(vertexShaderSource)) },
-				{ rhi::ShaderStage::Fragment, std::vector<std::byte>(std::begin(fragmentShaderSource), std::end(fragmentShaderSource)) }
+				{ rhi::ShaderStage::Vertex, vertexShaderSource },
+				{ rhi::ShaderStage::Fragment, fragmentShaderSource }
 			}
-			});
+		});
 
-		s_testMesh = CreateMesh();
-		s_testMesh->Initialize({
+		s_testResourceManager->LoadMesh("Quad", {
 			.vertexData = std::span<const std::byte>(
 				reinterpret_cast<const std::byte*>(vertices.data()),
 				vertices.size() * sizeof(float)
@@ -96,9 +94,8 @@ namespace graphics::platform::opengl
 			.topology = rhi::Mesh::PrimitiveTopology::Triangles
 		});
 
-		s_testMaterial = CreateMaterial();
-		s_testMaterial->LoadShader(s_testShader.get());
-		s_testMaterial->SetBaseColor(1.0f, 0.0f, 0.0f, 1.0f);
+		auto box_material = s_testResourceManager->LoadMaterial("box_material", s_testResourceManager->GetShader("basic").get());
+		box_material->SetBaseColor(1.0f, 1.0f, 0.0f, 1.0f);
 
 		auto texture = utils::loader::LoadImage("../../../../Assets/Images/box.jpg");
 		Texture::Description textureDesc {
@@ -107,12 +104,17 @@ namespace graphics::platform::opengl
 			.height = texture.height,
 			.format = rhi::Texture::Format::RGBA8
 		};
-		s_testTexture = CreateTexture();
-		s_testTexture->Initialize(textureDesc);
 
-		s_testMaterial->SetBaseColorTexture(s_testTexture.get());
+		auto box_texture = s_testResourceManager->LoadTexture("box_texture", textureDesc);
+		//box_material->SetBaseColorTexture(box_texture.get());
 		
 		utils::loader::FreeImage(texture);
+
+		s_testScene = std::make_unique<scene::Scene>();
+		s_testSceneRenderer = std::make_unique<rhi::SceneRenderer>(s_testResourceManager.get(), this);
+		
+		auto quad = s_testScene->CreateEntity();
+		s_testScene->AddComponent<scene::component::Mesh>(quad, "Quad", "box_material");
 
 		return true;
 	}
@@ -121,9 +123,7 @@ namespace graphics::platform::opengl
 		glClear(GL_COLOR_BUFFER_BIT);
 		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 
-		//s_testShader->Bind()
-		s_testMaterial->Bind();
-		s_testMesh->Draw();
+		s_testSceneRenderer->Render(s_testScene.get());
 	}
 	void Renderer::EndFrame()
 	{
@@ -131,7 +131,7 @@ namespace graphics::platform::opengl
 	}
 	std::unique_ptr<rhi::Mesh> Renderer::CreateMesh()
 	{
-		return std::make_unique<Mesh>(this);
+		return std::make_unique<Mesh>();
 	}
 	std::unique_ptr<rhi::Shader> Renderer::CreateShader()
 	{

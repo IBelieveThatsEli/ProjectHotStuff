@@ -5,13 +5,13 @@
 #include <cstdint>
 #include <memory>
 
-#include "Renderer.hpp"
+#include "VertexBuffer.hpp"
 #include "VertexLayout.hpp"
 #include "IndexBuffer.hpp"
 
 namespace graphics::rhi
 {
-	class VertexBuffer;
+	class Renderer;
 
 	class Mesh
 	{
@@ -32,17 +32,15 @@ namespace graphics::rhi
 			PrimitiveTopology topology = PrimitiveTopology::Triangles;
 		};
 
-		explicit Mesh(Renderer* renderer) : m_renderer(renderer) {}
 		virtual ~Mesh() = default;
 
-		virtual bool Initialize(const Description& desc) = 0;
+		virtual bool Initialize(Renderer* renderer, const Description& desc) = 0;
 
 		virtual void Draw() const = 0;
 
 	protected:
-		Renderer* m_renderer{ nullptr };
 		std::unique_ptr<VertexBuffer> m_vertexBuffer{ nullptr };
-		std::unique_ptr<IndexBuffer> m_indexBuffer{ nullptr };
+		std::unique_ptr<IndexBuffer>  m_indexBuffer { nullptr };
 		std::unique_ptr<VertexLayout> m_vertexLayout{ nullptr };
 		PrimitiveTopology m_topology = PrimitiveTopology::Triangles;
 	};

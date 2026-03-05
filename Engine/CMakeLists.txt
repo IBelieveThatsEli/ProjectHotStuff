@@ -17,7 +17,8 @@ add_library(${PROJECT_NAME} STATIC
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics/Platform/OpenGL/Material.cpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics/Platform/OpenGL/Texture.cpp" 
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics/RHI/Renderer.cpp"
-)
+	"${CMAKE_CURRENT_SOURCE_DIR}/src/Graphics/RHI/Managers/ResourceManager.cpp"
+ "src/Scene/Scene.cpp" "src/Graphics/RHI/SceneRenderer.cpp")
 
 target_include_directories(${PROJECT_NAME} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 

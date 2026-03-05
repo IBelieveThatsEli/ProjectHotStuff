@@ -11,10 +11,9 @@ namespace graphics::platform::opengl
 	class Mesh final : public rhi::Mesh
 	{
 	public:
-		Mesh(rhi::Renderer* renderer);
 		~Mesh() override = default;
 		
-		bool Initialize(const Description& desc) override;
+		bool Initialize(rhi::Renderer* renderer, const Description& desc) override;
 		
 		void Draw() const override;
 	};

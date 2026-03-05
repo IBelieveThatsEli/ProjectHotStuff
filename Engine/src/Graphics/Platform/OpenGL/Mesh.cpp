@@ -10,13 +10,10 @@
 
 namespace graphics::platform::opengl
 {
-	Mesh::Mesh(rhi::Renderer* renderer)
-		: rhi::Mesh(renderer)
-	{}
-	bool Mesh::Initialize(const Description& desc)
+	bool Mesh::Initialize(rhi::Renderer* renderer, const Description& desc)
 	{
-		m_vertexBuffer = m_renderer->CreateVertexBuffer();
-		m_vertexLayout = m_renderer->CreateVertexLayout();
+		m_vertexBuffer = renderer->CreateVertexBuffer();
+		m_vertexLayout = renderer->CreateVertexLayout();
 
 		m_topology = desc.topology;
 
@@ -40,7 +37,7 @@ namespace graphics::platform::opengl
 
 		if (!desc.indexData.empty())
 		{
-			m_indexBuffer = m_renderer->CreateIndexBuffer();
+			m_indexBuffer = renderer->CreateIndexBuffer();
 
 			const size_t indexSize = (desc.indexType == IndexBuffer::Type::UInt16) ?
 				sizeof(std::uint16_t) : 
