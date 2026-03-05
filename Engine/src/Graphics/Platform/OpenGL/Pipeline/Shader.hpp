@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/Shader.hpp"
+#include "Graphics/RHI/Pipeline/Shader.hpp"
 
 namespace graphics::platform::opengl
 {

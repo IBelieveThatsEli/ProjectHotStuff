@@ -25,11 +25,15 @@ struct VertexOutput_0
 };
 
 
+uniform mat4 model;
+uniform mat4 view;
+uniform mat4 projection;
+
 #line 96
 void main()
 {
     VertexOutput_0 output_0;
-    output_0.position_0 = vec4(input_position_0, 1.0);
+    output_0.position_0 = projection * view * model * vec4(input_position_0, 1.0);
     output_0.texCoord_0 = input_texCoord_0;
     VertexOutput_0 _S1 = output_0;
 

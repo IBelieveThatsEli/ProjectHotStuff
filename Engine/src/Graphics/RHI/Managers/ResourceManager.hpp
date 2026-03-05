@@ -7,11 +7,11 @@
 
 #include "ResourceCache.hpp"
 
-#include "Graphics/RHI/Mesh.hpp"
-#include "Graphics/RHI/Shader.hpp"
-#include "Graphics/RHI/Material.hpp"
-#include "Graphics/RHI/Texture.hpp"
 #include "Graphics/RHI/Renderer.hpp"
+#include "Graphics/RHI/Pipeline/Shader.hpp"
+#include "Graphics/RHI/Resources/Mesh.hpp"
+#include "Graphics/RHI/Resources/Material.hpp"
+#include "Graphics/RHI/Resources/Texture.hpp"
 
 namespace graphics::rhi
 {

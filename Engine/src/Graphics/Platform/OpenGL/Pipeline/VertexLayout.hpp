@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/VertexLayout.hpp"
+#include "Graphics/RHI/Pipeline/VertexLayout.hpp"
 
 namespace graphics::platform::opengl
 {

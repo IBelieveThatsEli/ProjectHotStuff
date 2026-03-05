@@ -3,10 +3,10 @@
 #include <glad/gl.h>
 #include <print>
 
-#include "VertexLayout.hpp"
-#include "VertexBuffer.hpp"
-#include "IndexBuffer.hpp"
-#include "Renderer.hpp"
+#include "Graphics/Platform/OpenGL/Pipeline/VertexLayout.hpp"
+#include "Graphics/Platform/OpenGL/Buffers/VertexBuffer.hpp"
+#include "Graphics/Platform/OpenGL/Buffers/IndexBuffer.hpp"
+#include "Graphics/Platform/OpenGL/Renderer.hpp"
 
 namespace graphics::platform::opengl
 {
@@ -15,6 +15,7 @@ namespace graphics::platform::opengl
 		m_vertexBuffer = renderer->CreateVertexBuffer();
 		m_vertexLayout = renderer->CreateVertexLayout();
 
+		m_vertexCount = desc.vertexCount;
 		m_topology = desc.topology;
 
 		if (!m_vertexLayout->Initialize())
@@ -70,8 +71,6 @@ namespace graphics::platform::opengl
 	void Mesh::Draw() const
 	{
 		m_vertexLayout->Bind(); 
-		//TODO
-		m_indexBuffer->Bind();
 
 		GLenum mode = GL_TRIANGLES;
 		switch (m_topology)
@@ -81,13 +80,20 @@ namespace graphics::platform::opengl
 		case PrimitiveTopology::Points:    mode = GL_POINTS;    break;
 		}
 
-		//TODO
-		//glDrawArrays(mode, 0, static_cast<GLsizei>(m_vertexCount));
-		glDrawElements(
-			mode, 
-			static_cast<GLsizei>(m_indexBuffer->GetCount()), 
-			(m_indexBuffer->GetType() == IndexBuffer::Type::UInt16) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT, 
-			nullptr);
+		if (!m_indexBuffer)
+		{
+			glDrawArrays(mode, 0, static_cast<GLsizei>(m_vertexCount));
+		}
+		else
+		{
+			m_indexBuffer->Bind();
+
+			glDrawElements(
+				mode,
+				static_cast<GLsizei>(m_indexBuffer->GetCount()),
+				(m_indexBuffer->GetType() == IndexBuffer::Type::UInt16) ? GL_UNSIGNED_SHORT : GL_UNSIGNED_INT,
+				nullptr);
+		}
 
 		m_vertexBuffer->Unbind();
 	}

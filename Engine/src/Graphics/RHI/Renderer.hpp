@@ -20,6 +20,12 @@ namespace graphics::rhi
 	class Renderer
 	{
 	public:
+		enum class API : std::uint8_t
+		{
+			OpenGL,
+			Vulkan
+		};
+
 		virtual ~Renderer() = default;
 		virtual bool Initialize(::platform::Window* window) = 0;
 		virtual void BeginFrame() = 0;
@@ -33,7 +39,7 @@ namespace graphics::rhi
 		virtual std::unique_ptr<Material> CreateMaterial() = 0;
 		virtual std::unique_ptr<Texture> CreateTexture() = 0;
 
-		static std::unique_ptr<Renderer> CreateRenderer();
+		static std::unique_ptr<Renderer> CreateRenderer(API api = API::OpenGL);
 
 	protected:
 		::platform::Window* m_window{ nullptr };

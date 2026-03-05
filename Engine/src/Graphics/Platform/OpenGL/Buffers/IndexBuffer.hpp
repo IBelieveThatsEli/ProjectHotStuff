@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/IndexBuffer.hpp"
+#include "Graphics/RHI/Buffers/IndexBuffer.hpp"
 
 namespace graphics::platform::opengl
 {

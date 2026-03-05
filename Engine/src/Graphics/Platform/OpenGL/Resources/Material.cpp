@@ -1,8 +1,8 @@
 #include "Material.hpp"
 
-#include "Shader.hpp"
+#include "Graphics/Platform/OpenGL/Pipeline/Shader.hpp"
 //#include "Texture.hpp"
-#include "Graphics/RHI/Texture.hpp"
+#include "Graphics/RHI/Resources/Texture.hpp"
 
 namespace graphics::platform::opengl
 {

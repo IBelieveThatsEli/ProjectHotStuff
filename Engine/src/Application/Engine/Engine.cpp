@@ -1,7 +1,6 @@
 #include "Engine.hpp"
 
 #include "Platform/Window/Window.hpp"
-#include "Graphics/Platform/OpenGL/Renderer.hpp"
 
 #include <print>
 using namespace std;
@@ -16,7 +15,6 @@ namespace application
 	Engine::Engine()
 	{
 		m_window = std::make_unique<platform::Window>(platform::Window::Description{});
-		m_renderer = std::make_unique<graphics::platform::opengl::Renderer>();
 	}
 	Engine::~Engine()
 	{
@@ -25,10 +23,12 @@ namespace application
 			m_window.reset();
 		}
 	}
-	bool Engine::Initialize()
+	bool Engine::Initialize(graphics::rhi::Renderer::API api)
 	{
 		if (!m_window->Initialize())
 			return false;
+
+		m_renderer = graphics::rhi::Renderer::CreateRenderer(api);
 
 		if (!m_renderer->Initialize(m_window.get()))
 			return false;

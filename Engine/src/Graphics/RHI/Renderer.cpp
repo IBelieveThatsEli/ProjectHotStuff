@@ -4,8 +4,13 @@
 
 namespace graphics::rhi
 {
-	std::unique_ptr<Renderer> Renderer::CreateRenderer()
+	std::unique_ptr<Renderer> Renderer::CreateRenderer(API api)
 	{
-		return std::make_unique<platform::opengl::Renderer>();
+        switch (api)
+        {
+        case API::OpenGL: return std::make_unique<graphics::platform::opengl::Renderer>();
+        case API::Vulkan: return nullptr; // TODO
+        default:          return nullptr;
+        };
 	}
 }

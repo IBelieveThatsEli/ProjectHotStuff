@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/Material.hpp"
+#include "Graphics/RHI/Resources/Material.hpp"
 
 namespace graphics::platform::opengl
 {

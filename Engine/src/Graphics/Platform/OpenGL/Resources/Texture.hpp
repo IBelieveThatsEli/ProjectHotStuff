@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/Texture.hpp"
+#include "Graphics/RHI/Resources/Texture.hpp"
 
 namespace graphics::platform::opengl
 {

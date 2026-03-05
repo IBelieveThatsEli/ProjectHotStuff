@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/VertexBuffer.hpp"
+#include "Graphics/RHI/Buffers/VertexBuffer.hpp"
 
 namespace graphics::platform::opengl
 {

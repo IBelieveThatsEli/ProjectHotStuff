@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/RHI/Mesh.hpp"
+#include "Graphics/RHI/resources/Mesh.hpp"
 
 namespace graphics::platform::opengl
 {
