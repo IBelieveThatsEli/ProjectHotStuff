@@ -21,13 +21,6 @@ namespace graphics::rhi
         std::span<const std::byte> bytecode;
     };
 
-    class IShaderModule
-    {
-    public:
-		virtual ~IShaderModule() = default;
-		virtual ShaderStage GetStage() const = 0;
-    };
-
     struct ShaderPipelineDescription
     {
         std::vector<ShaderModuleDesc> shaderModules;

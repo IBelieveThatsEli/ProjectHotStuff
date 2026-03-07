@@ -21,5 +21,6 @@ namespace graphics::platform::opengl
 		std::unique_ptr<rhi::VertexLayout> CreateVertexLayout() override;
 		std::unique_ptr<rhi::Material> CreateMaterial() override;
 		std::unique_ptr<rhi::Texture> CreateTexture() override;
+		std::unique_ptr<rhi::Pipeline> CreatePipeline() override;
 	};
 }

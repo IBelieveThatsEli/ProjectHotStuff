@@ -22,7 +22,7 @@ namespace platform
 		}
 		glfwTerminate();
 	}
-	bool Window::Initialize()
+	bool Window::Initialize(bool useVulkan)
 	{
 		if (!glfwInit())
 		{
@@ -30,12 +30,19 @@ namespace platform
 			return false;
 		}
 
-		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
-		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+		if (useVulkan)
+		{
+			glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+		}
+		else
+		{
+			glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+			glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
+			glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 #ifdef __APPLE__
-		glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
+			glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
 #endif
+		}
 
 		m_handle = glfwCreateWindow(m_description.width, m_description.height, m_description.title.c_str(), nullptr, nullptr);
 		if (!m_handle)
@@ -45,7 +52,8 @@ namespace platform
 			return false;
 		}
 
-		glfwMakeContextCurrent(m_handle);
+		if (!useVulkan)
+			glfwMakeContextCurrent(m_handle);
 
 		glfwSetWindowUserPointer(m_handle, this);
 
@@ -138,5 +146,13 @@ namespace platform
 	GLFWwindow* Window::GetHandle() noexcept
 	{
 		return m_handle;
+	}
+	std::int32_t Window::GetWidth() const noexcept
+	{
+		return m_description.width;
+	}
+	std::int32_t Window::GetHeight() const noexcept
+	{
+		return m_description.height;
 	}
 }

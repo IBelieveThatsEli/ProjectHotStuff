@@ -7,7 +7,7 @@ namespace application
 {
 	bool Initialize()
 	{
-		return Engine::Get().Initialize();
+		return Engine::Get().Initialize(graphics::rhi::Renderer::API::Vulkan);
 	}
 
 	void Run()

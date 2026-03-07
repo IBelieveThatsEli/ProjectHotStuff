@@ -2,10 +2,7 @@
 
 #include <memory>
 
-namespace platform
-{
-	class Window;
-}
+#include "Platform/Window/Window.hpp"
 
 namespace graphics::rhi
 {
@@ -16,6 +13,7 @@ namespace graphics::rhi
 	class VertexLayout;
 	class Material;
 	class Texture;
+	class Pipeline;
 
 	class Renderer
 	{
@@ -38,6 +36,7 @@ namespace graphics::rhi
 		virtual std::unique_ptr<VertexLayout> CreateVertexLayout() = 0;
 		virtual std::unique_ptr<Material> CreateMaterial() = 0;
 		virtual std::unique_ptr<Texture> CreateTexture() = 0;
+		virtual std::unique_ptr<Pipeline> CreatePipeline() = 0;
 
 		static std::unique_ptr<Renderer> CreateRenderer(API api = API::OpenGL);
 

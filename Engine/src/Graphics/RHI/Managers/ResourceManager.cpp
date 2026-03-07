@@ -84,10 +84,30 @@ namespace graphics::rhi
 	{
 		return m_textureCache.Get(key);
 	}
+	std::shared_ptr<Pipeline> ResourceManager::LoadPipeline(std::string_view key, const Pipeline::Description& desc)
+	{
+		if (auto it = m_pipelineCache.Get(key))
+			return it;
 
+		auto pipeline = m_renderer->CreatePipeline();
+		if (!pipeline->Initialize(desc))
+		{
+			std::fprintf(stderr, "Failed to initialize pipeline resource: %s\n", key.data());
+			return nullptr;
+		}
+
+		auto handle = std::shared_ptr<Pipeline>(std::move(pipeline));
+		m_pipelineCache.Add(key, handle);
+		return handle;
+	}
+	std::shared_ptr<Pipeline> ResourceManager::GetPipeline(std::string_view key) const
+	{
+		return m_pipelineCache.Get(key);
+	}
 	void ResourceManager::UnloadAll()
 	{
 		m_meshCache.UnloadAll();
+		m_pipelineCache.UnloadAll();
 		m_shaderCache.UnloadAll();
 		m_materialCache.UnloadAll();
 		m_textureCache.UnloadAll();

@@ -37,3 +37,16 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(entt)
+
+set(VOLK_PULL_IN_VULKAN ON  CACHE BOOL "" FORCE)
+set(VOLK_INSTALL        OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+	volk
+	GIT_REPOSITORY https://github.com/zeux/volk.git
+	GIT_TAG        1.4.304
+	GIT_SHALLOW    TRUE
+)
+
+FetchContent_MakeAvailable(volk)
+

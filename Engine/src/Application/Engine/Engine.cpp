@@ -4,6 +4,7 @@
 
 #include <print>
 using namespace std;
+namespace gr = graphics::rhi;
 
 namespace application
 {
@@ -23,12 +24,12 @@ namespace application
 			m_window.reset();
 		}
 	}
-	bool Engine::Initialize(graphics::rhi::Renderer::API api)
+	bool Engine::Initialize(gr::Renderer::API api)
 	{
-		if (!m_window->Initialize())
+		if (!m_window->Initialize(api == gr::Renderer::API::Vulkan))
 			return false;
 
-		m_renderer = graphics::rhi::Renderer::CreateRenderer(api);
+		m_renderer = gr::Renderer::CreateRenderer(api);
 
 		if (!m_renderer->Initialize(m_window.get()))
 			return false;

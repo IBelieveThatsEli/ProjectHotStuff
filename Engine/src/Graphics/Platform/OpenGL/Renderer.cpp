@@ -200,4 +200,8 @@ namespace graphics::platform::opengl
 	{
 		return std::make_unique<Texture>();
 	}
+	std::unique_ptr<rhi::Pipeline> Renderer::CreatePipeline()
+	{
+		return nullptr;
+	}
 }

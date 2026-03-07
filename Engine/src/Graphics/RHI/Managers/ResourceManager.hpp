@@ -8,6 +8,7 @@
 #include "ResourceCache.hpp"
 
 #include "Graphics/RHI/Renderer.hpp"
+#include "Graphics/RHI/Pipeline/Pipeline.hpp"
 #include "Graphics/RHI/Pipeline/Shader.hpp"
 #include "Graphics/RHI/Resources/Mesh.hpp"
 #include "Graphics/RHI/Resources/Material.hpp"
@@ -32,6 +33,9 @@ namespace graphics::rhi
 		std::shared_ptr<Texture> LoadTexture(std::string_view key, const Texture::Description& desc);
 		std::shared_ptr<Texture> GetTexture(std::string_view key) const;
 
+		std::shared_ptr<Pipeline> LoadPipeline(std::string_view key, const Pipeline::Description& desc);
+		std::shared_ptr<Pipeline> GetPipeline(std::string_view key) const;
+
 		void UnloadAll();
 	private:
 		Renderer* m_renderer = nullptr;
@@ -40,5 +44,6 @@ namespace graphics::rhi
 		ResourceCache<Shader> m_shaderCache;
 		ResourceCache<Material> m_materialCache;
 		ResourceCache<Texture> m_textureCache;
+		ResourceCache<Pipeline> m_pipelineCache;
 	};
 }
